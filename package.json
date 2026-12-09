@@ -1,0 +1,24 @@
+{
+	"name": "arcade",
+	"private": true,
+	"version": "1.0.0",
+	"type": "module",
+	"scripts": {
+		"core": "tsc -p ../arcade-core",
+		"start": "npm run core && vite --open",
+		"dev": "npm run core && vite",
+		"build": "npm run core && vite build",
+		"typecheck": "npm run core && tsc --noEmit",
+		"check": "npm run core && svelte-check --tsconfig ./tsconfig.json"
+	},
+	"dependencies": {
+		"@jakechen/arcade-core": "file:../arcade-core"
+	},
+	"devDependencies": {
+		"@sveltejs/vite-plugin-svelte": "^7.2.0",
+		"svelte": "^5.57.2",
+		"svelte-check": "^4.6.0",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.0"
+	}
+}

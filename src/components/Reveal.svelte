@@ -1,0 +1,63 @@
+<script lang="ts">
+	import { WILD, type Player, type RoundResult } from '@jakechen/arcade-core';
+	import { resultText } from '../text.ts';
+	import Die from './Die.svelte';
+
+	let { players, result }: { players: Player[]; result: RoundResult } = $props();
+</script>
+
+<p class="result">{resultText(players, result)}</p>
+<ul class="hands">
+	{#each result.hands as hand, i (i)}
+		{#if hand.length > 0}
+			<li>
+				<span class="name">{players[i].name}</span>
+				<span class="dice">
+					{#each hand as die, j (j)}
+						<span class="die"><Die face={die} highlight={die === result.bid.face || die === WILD} /></span>
+					{/each}
+				</span>
+			</li>
+		{/if}
+	{/each}
+</ul>
+<p class="note">Dice with a thick border counted towards the bid.</p>
+
+<style>
+	.result {
+		margin-top: 0;
+		font-size: var(--text-lg);
+		font-weight: 700;
+	}
+
+	.hands {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-1) var(--space-3);
+	}
+
+	.name {
+		font-weight: 700;
+		overflow-wrap: anywhere;
+	}
+
+	.dice {
+		display: flex;
+		gap: var(--space-1);
+	}
+
+	.die {
+		width: 2.75rem;
+	}
+
+	.note {
+		margin: var(--space-2) 0 var(--space-3);
+	}
+</style>
