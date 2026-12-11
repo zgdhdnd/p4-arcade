@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" width="240" height="150">
+  <rect width="240" height="150" fill="#ece7ff"/>
+  <rect x="55" y="10" width="130" height="130" rx="8" fill="#dce8f7"/>
+  <g stroke="#b3c6df" stroke-width="1">
+    <path d="M68 10V140M81 10V140M94 10V140M107 10V140M120 10V140M133 10V140M146 10V140M159 10V140M172 10V140"/>
+    <path d="M55 23H185M55 36H185M55 49H185M55 62H185M55 75H185M55 88H185M55 101H185M55 114H185M55 127H185"/>
+  </g>
+  <rect x="69" y="24" width="64" height="11" rx="4" fill="#3b3552"/>
+  <rect x="160" y="37" width="11" height="50" rx="4" fill="#3b3552"/>
+  <rect x="82" y="89" width="37" height="11" rx="4" fill="#3b3552"/>
+  <rect x="95" y="115" width="24" height="11" rx="4" fill="#3b3552"/>
+  <g stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+    <path d="M97 26l7 7M104 26l-7 7"/>
+    <path d="M162 65l7 7M169 65l-7 7"/>
+  </g>
+  <g fill="none" stroke="#1a1726" stroke-width="2">
+    <circle cx="74.5" cy="68.5" r="3.5"/>
+    <circle cx="139.5" cy="107.5" r="3.5"/>
+    <circle cx="126.5" cy="55.5" r="3.5"/>
+  </g>
+  <rect x="134" y="76" width="12" height="12" rx="2" fill="#fcd9d5"/>
+  <path d="M137 79l6 6M143 79l-6 6" stroke="#9b1c13" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
