@@ -1,9 +1,16 @@
 <script lang="ts">
+<<<<<<< HEAD
 	import type { Game } from '@jakechen/arcade-core';
 	import { diceText } from '#lib/liars-dice/text.js';
 	import type { TablePlayer } from '#lib/liars-dice/types.js';
 
 	let { players, turn, phase }: { players: TablePlayer[]; turn: number; phase: Game['phase'] } = $props();
+=======
+	import type { Game, Player } from '@jakechen/arcade-core';
+	import { diceText } from '#lib/liars-dice/text.js';
+
+	let { players, turn, phase }: { players: Player[]; turn: number; phase: Game['phase'] } = $props();
+>>>>>>> 23a7e8c4e8cc32d7140cd29970086a6b54288d28
 
 	const badge = $derived(phase === 'finished' ? 'Winner' : phase === 'reveal' ? 'Next' : 'Turn');
 </script>

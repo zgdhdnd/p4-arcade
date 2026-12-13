@@ -1,10 +1,18 @@
 <script lang="ts">
+<<<<<<< HEAD
 	import { WILD, type RoundResult } from '@jakechen/arcade-core';
 	import { resultText } from '#lib/liars-dice/text.js';
 	import type { TablePlayer } from '#lib/liars-dice/types.js';
 	import Die from './Die.svelte';
 
 	let { players, result }: { players: TablePlayer[]; result: RoundResult } = $props();
+=======
+	import { WILD, type Player, type RoundResult } from '@jakechen/arcade-core';
+	import { resultText } from '#lib/liars-dice/text.js';
+	import Die from './Die.svelte';
+
+	let { players, result }: { players: Player[]; result: RoundResult } = $props();
+>>>>>>> 23a7e8c4e8cc32d7140cd29970086a6b54288d28
 </script>
 
 <p class="result">{resultText(players, result)}</p>

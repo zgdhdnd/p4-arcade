@@ -1,9 +1,16 @@
 <script lang="ts">
+<<<<<<< HEAD
 	import type { PlacedBid } from '@jakechen/arcade-core';
 	import type { TablePlayer } from '#lib/liars-dice/types.js';
 	import Die from './Die.svelte';
 
 	let { players, bid }: { players: TablePlayer[]; bid: PlacedBid | null } = $props();
+=======
+	import type { PlacedBid, Player } from '@jakechen/arcade-core';
+	import Die from './Die.svelte';
+
+	let { players, bid }: { players: Player[]; bid: PlacedBid | null } = $props();
+>>>>>>> 23a7e8c4e8cc32d7140cd29970086a6b54288d28
 </script>
 
 <p class="bid">
