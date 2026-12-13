@@ -1,3 +1,7 @@
+/* ============================
+   The Arcade: shared styles
+   ============================ */
+
 :root {
   --color-bg: #f7f6fb;
   --color-surface: #ffffff;
@@ -5,7 +9,17 @@
   --color-text: #1a1726;
   --color-text-muted: #555070;
   --color-accent: #5530d9;
+  --color-accent-soft: #ece7ff;
+  --color-success: #067647;
   --color-danger: #b42318;
+
+  /* Battleship */
+  --sea: #dce8f7;
+  --sea-hover: #c4d7f0;
+  --sea-line: #b3c6df;
+  --ship: #3b3552;
+  --hit: #9b1c13;
+  --hit-bg: #fcd9d5;
 
   --felt: #dff0e7;
   --felt-line: #a9cdbb;
@@ -16,20 +30,47 @@
   --wild: #8a4b08;
   --wild-bg: #fdf0d5;
 
-  --text-sm: 1rem;
-  --text-md: 1.1875rem;
-  --text-lg: 1.5rem;
+  /* 2048 tiles: one hue (the accent's), stepping down in lightness.
+     Tiles up to 32 use dark text, 64 and up use white; every pair is 4.5:1 or better. */
+  --tile-2: #f4f0ff;
+  --tile-4: #e1d7fe;
+  --tile-8: #cbbbfb;
+  --tile-16: #b39cf7;
+  --tile-32: #977af0;
+  --tile-64: #7552e0;
+  --tile-128: #5a36c9;
+  --tile-256: #4a29b0;
+  --tile-512: #3d2196;
+  --tile-1024: #31197d;
+  --tile-2048: #241264;
+  --tile-super: #170c40;
+
+  /* Type */
+  --font-body: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --text-sm: 0.875rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.3125rem;
   --text-xl: 1.75rem;
   --text-2xl: clamp(2rem, 1.5rem + 2.5vw, 3rem);
 
+  /* Spacing */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
   --space-4: 1.5rem;
+  --space-5: 3rem;
 
-  --tap: 48px;
+  /* Layout and shape */
+  --container: 64rem;
+  --measure: 65ch;
+  --tap: 44px;
   --radius: 0.75rem;
 }
+
+/* ============================
+   Base
+   ============================ */
 
 * {
   box-sizing: border-box;
@@ -40,8 +81,8 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-size: var(--text-md);
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.5;
+  font-family: var(--font-body);
+  line-height: 1.6;
 }
 
 :focus-visible {
@@ -49,26 +90,40 @@ body {
   outline-offset: 2px;
 }
 
+a {
+  color: var(--color-accent);
+}
+
 h1,
-h2 {
+h2,
+h3,
+h4,
+h5,
+h6 {
   margin: 0 0 var(--space-2);
   line-height: 1.2;
 }
 
-h1 {
-  margin-bottom: var(--space-3);
-  font-size: var(--text-2xl);
-}
+h1 { font-size: var(--text-2xl); }
 h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+h4 { font-size: var(--text-md); }
+h5,
+h6 { font-size: var(--text-sm); }
 
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-3);
 }
 
 .eyebrow {
-  margin: 0;
+  margin-bottom: var(--space-1);
   color: var(--color-accent);
   font-size: var(--text-sm);
   font-weight: 700;
@@ -76,17 +131,10 @@ ul {
   letter-spacing: 0.1em;
 }
 
-.note {
-  margin: 0;
+.lead {
+  max-width: var(--measure);
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.felt {
-  padding: var(--space-4) var(--space-3);
-  border: 1px solid var(--felt-line);
-  border-radius: var(--radius);
-  background-color: var(--felt);
+  font-size: var(--text-lg);
 }
 
 .visually-hidden {
@@ -98,7 +146,14 @@ ul {
   white-space: nowrap;
 }
 
+/* =========================
+    Buttons
+   ========================= */
+
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: var(--tap);
   padding: 0 var(--space-4);
   border: 2px solid var(--color-accent);
@@ -107,7 +162,32 @@ ul {
   color: #ffffff;
   font: inherit;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.button:hover { transform: translateY(-2px); }
+
+.button:disabled {
+  border-color: var(--color-text-muted);
+  background-color: var(--color-text-muted);
+  color: #ffffff;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.dice-felt {
+  padding: var(--space-4) var(--space-3);
+  border: 1px solid var(--felt-line);
+  border-radius: var(--radius);
+  background-color: var(--felt);
+}
+
+.dice-note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 .button--secondary {
@@ -115,9 +195,36 @@ ul {
   color: var(--color-accent);
 }
 
-.button:disabled {
-  border-color: var(--color-text-muted);
-  background-color: var(--color-text-muted);
-  color: #ffffff;
-  cursor: not-allowed;
+/* =========================
+    Cards
+   ========================= */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+@media (max-width: 40rem) {
+  .container {
+    padding-top: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
