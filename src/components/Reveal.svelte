@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { WILD, type Player, type RoundResult } from '@jakechen/arcade-core';
+	import { WILD, type RoundResult, type TablePlayer } from '@jakechen/arcade-core';
 	import { resultText } from '../text.ts';
 	import Die from './Die.svelte';
 
-	let { players, result }: { players: Player[]; result: RoundResult } = $props();
+	let { players, result }: { players: TablePlayer[]; result: RoundResult } = $props();
 </script>
 
 <p class="result">{resultText(players, result)}</p>

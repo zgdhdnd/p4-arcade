@@ -98,6 +98,10 @@
 			</div>
 		</div>
 	{/if}
+
+	{#if game.phase === 'setup'}
+		<p><a href="?online">Play online instead</a></p>
+	{/if}
 </main>
 
 <style>

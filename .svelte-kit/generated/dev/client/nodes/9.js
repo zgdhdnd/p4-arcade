@@ -1,0 +1,1 @@
+export { default as component } from "../../../../../src/routes/games/liars-dice/+page.svelte";

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { PlacedBid, Player } from '@jakechen/arcade-core';
+	import type { PlacedBid, TablePlayer } from '@jakechen/arcade-core';
 	import Die from './Die.svelte';
 
-	let { players, bid }: { players: Player[]; bid: PlacedBid | null } = $props();
+	let { players, bid }: { players: TablePlayer[]; bid: PlacedBid | null } = $props();
 </script>
 
 <p class="bid">

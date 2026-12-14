@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { Game, Player } from '@jakechen/arcade-core';
+	import type { Game, TablePlayer } from '@jakechen/arcade-core';
 	import { diceText } from '../text.ts';
 
-	let { players, turn, phase }: { players: Player[]; turn: number; phase: Game['phase'] } = $props();
+	let { players, turn, phase }: { players: TablePlayer[]; turn: number; phase: Game['phase'] } = $props();
 
 	const badge = $derived(phase === 'finished' ? 'Winner' : phase === 'reveal' ? 'Next' : 'Turn');
 </script>

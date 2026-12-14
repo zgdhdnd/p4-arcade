@@ -1,0 +1,44 @@
+{
+	"/": [
+		"src/routes/+layout.server.ts",
+		"src/routes/+layout.server.ts"
+	],
+	"/2048": [
+		"src/routes/+layout.server.ts"
+	],
+	"/about": [
+		"src/routes/+layout.server.ts"
+	],
+	"/contact": [
+		"src/routes/+layout.server.ts"
+	],
+	"/crossword": [
+		"src/routes/+layout.server.ts"
+	],
+	"/games/battleship": [
+		"src/routes/games/battleship/+page.server.ts",
+		"src/routes/+layout.server.ts"
+	],
+	"/games/battleship/[id]": [
+		"src/routes/games/battleship/[id]/+page.server.ts",
+		"src/routes/+layout.server.ts"
+	],
+	"/games/battleship/[id]/version": [
+		"src/routes/games/battleship/[id]/version/+server.ts"
+	],
+	"/games/liars-dice": [
+		"src/routes/+layout.server.ts"
+	],
+	"/login": [
+		"src/routes/login/+page.server.ts",
+		"src/routes/+layout.server.ts"
+	],
+	"/logout": [
+		"src/routes/logout/+page.server.ts",
+		"src/routes/+layout.server.ts"
+	],
+	"/register": [
+		"src/routes/register/+page.server.ts",
+		"src/routes/+layout.server.ts"
+	]
+}
