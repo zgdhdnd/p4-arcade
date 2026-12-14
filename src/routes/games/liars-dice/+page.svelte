@@ -5,6 +5,7 @@
 	import PlayerList from '#lib/components/liars-dice/PlayerList.svelte';
 	import Reveal from '#lib/components/liars-dice/Reveal.svelte';
 	import Setup from '#lib/components/liars-dice/Setup.svelte';
+	import { resolve } from '$app/paths';
 	import { countDice, play, type Action, type Game } from '@jakechen/arcade-core';
 
 	let game = $state.raw<Game>({ phase: 'setup' });
@@ -60,6 +61,10 @@
 	</div>
 
 	{#if game.phase === 'setup'}
+		<p>
+			Everyone shares this computer. Got your own?
+			<a href={resolve('/games/liars-dice/online')}>Play online instead</a>.
+		</p>
 		<Setup bind:names onstart={() => dispatch({ type: 'start', names })} />
 	{:else}
 		<div class="layout">
