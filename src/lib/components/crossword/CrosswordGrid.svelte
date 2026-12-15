@@ -16,7 +16,6 @@
 	const solved = $derived(openCells.every((cell) => letters[cell.id] === cell.answer));
 
 	function handleInput(id: number, event: Event & { currentTarget: HTMLInputElement }) {
-		// Keep only the newest letter, so typing over a square replaces it.
 		const typed = event.currentTarget.value.replace(/[^a-z]/gi, '');
 		letters[id] = typed.slice(-1).toUpperCase();
 		event.currentTarget.value = letters[id];

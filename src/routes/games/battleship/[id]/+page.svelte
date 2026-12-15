@@ -39,8 +39,6 @@
 		return myTurn ? 'Your turn. Pick a square on the enemy board.' : `${opponent?.username} is taking their shot.`;
 	});
 
-	// Polling: every 15 seconds, ask whether the game has changed, and reload only
-	// the page's data if it has. Stops once the game is over.
 	let checking = $state(false);
 
 	async function checkForChanges() {

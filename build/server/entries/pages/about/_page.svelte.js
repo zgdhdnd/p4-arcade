@@ -1,5 +1,5 @@
 import { ft as asset } from "../../../chunks/internal.js";
-import { f as attr, h as escape_html, o as ensure_array_like, s as head } from "../../../chunks/server2.js";
+import { a as ensure_array_like, d as attr, o as head, p as escape_html } from "../../../chunks/server2.js";
 import "../../../chunks/paths.js";
 // src/lib/components/about/TagList.svelte
 function TagList($$renderer, $$props) {

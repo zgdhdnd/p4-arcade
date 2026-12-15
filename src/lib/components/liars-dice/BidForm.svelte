@@ -1,68 +1,74 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { FACES, isLegalBid, lowestRaise, type Bid } from '@jakechen/arcade-core';
+	import { FACES, isLegalBid, lowestRaise, type Bid, type Face, type RoomState } from '@jakechen/arcade-core';
 	import { bidText } from '#lib/liars-dice/text.js';
 	import Die from './Die.svelte';
 
 	interface Props {
-		lastBid: Bid | null;
-		diceInPlay: number;
+		room: RoomState;
+		active: boolean;
 		onbid: (bid: Bid) => void;
 		onchallenge: () => void;
 	}
 
-	let { lastBid, diceInPlay, onbid, onchallenge }: Props = $props();
+	let { room, active, onbid, onchallenge }: Props = $props();
 
-	const raise = untrack(() => lowestRaise(lastBid, diceInPlay));
-	let quantity = $state(raise?.quantity ?? 1);
-	let face = $state(raise?.face ?? 2);
+	let quantity = $state(1);
+	let face = $state<Face>(2);
 
-	const legal = $derived(isLegalBid({ quantity, face }, lastBid, diceInPlay));
+	const diceInPlay = $derived(room.players.reduce((total, player) => total + player.diceCount, 0));
+	const raise = $derived(lowestRaise(room.bid, diceInPlay));
+	const legal = $derived(isLegalBid({ quantity, face }, room.bid, diceInPlay));
+	const canBid = $derived(active && legal);
+	const canChallenge = $derived(active && room.bid !== null);
+
+	$effect(() => {
+		if (raise && !untrack(() => legal)) ({ quantity, face } = raise);
+	});
 
 	function submit(event: SubmitEvent) {
 		event.preventDefault();
-		if (legal) onbid({ quantity, face });
+		if (canBid) onbid({ quantity, face });
 	}
 </script>
 
-<form novalidate onsubmit={submit}>
-	{#if raise}
-		<div>
-			<label for="quantity">How many dice?</label>
-			<div class="stepper">
-				<button type="button" aria-label="One fewer" onclick={() => (quantity = Math.max(1, quantity - 1))}>−</button>
-				<input id="quantity" type="number" min="1" max={diceInPlay} bind:value={quantity} />
-				<button type="button" aria-label="One more" onclick={() => (quantity = Math.min(diceInPlay, quantity + 1))}>+</button>
-			</div>
+<form class="bid-form" novalidate onsubmit={submit}>
+	<div>
+		<label for="quantity">How many dice?</label>
+		<div class="stepper">
+			<button class="step" type="button" aria-label="One fewer" onclick={() => (quantity = Math.max(1, quantity - 1))}>−</button>
+			<input id="quantity" type="number" min="1" max={diceInPlay} bind:value={quantity} />
+			<button class="step" type="button" aria-label="One more" onclick={() => (quantity = Math.min(diceInPlay, quantity + 1))}>+</button>
 		</div>
-
-		<fieldset>
-			<legend>Showing which face?</legend>
-			<div class="faces">
-				{#each FACES as option (option)}
-					<label class="face" class:chosen={face === option}>
-						<input class="visually-hidden" type="radio" name="face" value={option} bind:group={face} />
-						<Die face={option} />
-					</label>
-				{/each}
-			</div>
-		</fieldset>
-	{/if}
-
-	<div class="buttons">
-		{#if raise}
-			<button class="button" type="submit" disabled={!legal}>
-				Bid {Number.isInteger(quantity) ? bidText({ quantity, face }) : ''}
-			</button>
-		{/if}
-		<button class="button liar" type="button" disabled={!lastBid} onclick={onchallenge}>Call liar!</button>
 	</div>
 
-	<p class="dice-note" aria-live="polite">
+	<fieldset>
+		<legend>Showing which face?</legend>
+		<div class="faces">
+			{#each FACES as option (option)}
+				<label class="face" class:chosen={face === option}>
+					<input class="visually-hidden" type="radio" name="face" value={option} bind:group={face} />
+					<Die face={option} />
+				</label>
+			{/each}
+		</div>
+	</fieldset>
+
+	<div class="buttons">
+		<button class="button" type="submit" aria-disabled={!canBid}>
+			Bid {Number.isInteger(quantity) ? bidText({ quantity, face }) : ''}
+		</button>
+		<button class="button liar" type="button" aria-disabled={!canChallenge} onclick={() => canChallenge && onchallenge()}>
+			Call liar!
+		</button>
+	</div>
+	<p class="hint">
 		{#if !raise}
-			The bid can't go any higher, so you have to call liar.
+			The bid can't go any higher, so the only move left is to call liar.
 		{:else if !legal}
-			Bid more than {lastBid ? bidText(lastBid) : 'zero dice'}, and at most {diceInPlay} dice.
+			Bid more than {room.bid ? bidText(room.bid) : 'zero dice'}, and at most {diceInPlay} dice.
+		{:else if !active}
+			You can get your bid ready while you wait.
 		{:else}
 			Ones are wild: they count as every face.
 		{/if}
@@ -70,7 +76,7 @@
 </form>
 
 <style>
-	form {
+	.bid-form {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
@@ -87,9 +93,8 @@
 		gap: var(--space-1);
 	}
 
-	.stepper button,
+	.step,
 	input[type='number'] {
-		width: var(--tap);
 		min-height: var(--tap);
 		border: 2px solid var(--color-text-muted);
 		border-radius: calc(var(--radius) / 2);
@@ -99,7 +104,8 @@
 		font-weight: 700;
 	}
 
-	.stepper button {
+	.step {
+		width: var(--tap);
 		cursor: pointer;
 	}
 
@@ -117,7 +123,7 @@
 
 	.faces {
 		display: grid;
-		grid-template-columns: repeat(6, minmax(0, 4.5rem));
+		grid-template-columns: repeat(6, minmax(0, 3.75rem));
 		gap: 2px;
 	}
 
@@ -145,8 +151,24 @@
 		gap: var(--space-2);
 	}
 
-	.liar:enabled {
+	.liar {
 		border-color: var(--color-danger);
 		background-color: var(--color-danger);
+	}
+
+	[aria-disabled='true'] {
+		border-color: var(--color-text-muted);
+		background-color: var(--color-text-muted);
+		cursor: not-allowed;
+	}
+
+	[aria-disabled='true']:hover {
+		transform: none;
+	}
+
+	.hint {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: var(--text-sm);
 	}
 </style>

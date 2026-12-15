@@ -15,7 +15,6 @@
 	<ol>
 		{#each clues as clue (clue.number)}
 			<li value={clue.number}>
-				<!-- Every second piece was between backticks, so it is code. -->
 				{#each clue.text.split('`') as part, i}{#if i % 2 === 1}<code>{part}</code>{:else}{part}{/if}{/each}
 			</li>
 		{/each}

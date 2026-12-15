@@ -35,7 +35,6 @@
 		justify-content: center;
 	}
 
-	/* Only shown on touch screens and narrow windows. */
 	@media (pointer: coarse), (max-width: 40rem) {
 		.pad {
 			display: grid;

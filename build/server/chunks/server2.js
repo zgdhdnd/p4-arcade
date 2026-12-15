@@ -45,10 +45,6 @@ Array.from;
 Array.prototype;
 var has_own_property = Object.prototype.hasOwnProperty;
 var noop = () => {};
-/** @param {Function} fn */
-function run(fn) {
-	return fn();
-}
 /**
 * TODO replace with Promise.withResolvers once supported widely enough
 * @template [T=void]
@@ -1384,19 +1380,6 @@ function attr_style(value, directives) {
 	var result = to_style(value, directives);
 	return result ? ` style="${escape_html(result, true)}"` : "";
 }
-/**
-* Legacy mode: If the prop has a fallback and is bound in the
-* parent component, propagate the fallback value upwards.
-* @param {Record<string, unknown>} props_parent
-* @param {Record<string, unknown>} props_now
-*/
-function bind_props(props_parent, props_now) {
-	for (const key of Object.keys(props_now)) {
-		const initial_value = props_parent[key];
-		const value = props_now[key];
-		if (initial_value === void 0 && value !== void 0 && Object.getOwnPropertyDescriptor(props_parent, key)?.set) props_parent[key] = value;
-	}
-}
 /** @param {any} array_like_or_iterator */
 function ensure_array_like(array_like_or_iterator) {
 	if (array_like_or_iterator) return array_like_or_iterator.length !== void 0 ? array_like_or_iterator : Array.from(array_like_or_iterator);
@@ -1428,6 +1411,6 @@ function derived(fn) {
 		return updated_value;
 	};
 }
-export { derived as a, render as c, getContext as d, attr as f, escape_html as h, bind_props as i, spread_props as l, run as m, attr_style as n, ensure_array_like as o, noop as p, attributes as r, head as s, attr_class as t, stringify as u };
+export { ensure_array_like as a, spread_props as c, attr as d, noop as f, derived as i, stringify as l, attr_style as n, head as o, escape_html as p, attributes as r, render as s, attr_class as t, getContext as u };
 
 //# sourceMappingURL=server2.js.map

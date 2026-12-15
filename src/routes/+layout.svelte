@@ -3,6 +3,7 @@
 	import { navigating } from '$app/state';
 	import SiteHeader from '#lib/components/layout/SiteHeader.svelte';
 	import SiteFooter from '#lib/components/layout/SiteFooter.svelte';
+	import WakeBanner from '#lib/components/layout/WakeBanner.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -10,8 +11,8 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 <SiteHeader user={data.user} />
+<WakeBanner />
 
-<!-- Shown while the next page's data is loading, which is easy to see with network throttling. -->
 {#if navigating.to}
 	<div class="loading" role="status">
 		<span class="bar" aria-hidden="true"></span>

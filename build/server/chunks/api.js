@@ -3,7 +3,8 @@ import { t as dynamic_private_env } from "./config.js";
 // .svelte-kit/generated/build/env/private/server.js
 var API_URL = dynamic_private_env.API_URL;
 // src/lib/server/api.ts
-async function api(path, { method = "GET", body, token } = {}) {
+var TIMEOUT_MS = 8e3;
+async function api(path, { method = "GET", body, token, timeoutMs = TIMEOUT_MS } = {}) {
 	const headers = { Accept: "application/json" };
 	if (body !== void 0) headers["Content-Type"] = "application/json";
 	if (token) headers.Authorization = `Bearer ${token}`;
@@ -12,7 +13,8 @@ async function api(path, { method = "GET", body, token } = {}) {
 		response = await fetch(`${API_URL}${path}`, {
 			method,
 			headers,
-			body: body === void 0 ? void 0 : JSON.stringify(body)
+			body: body === void 0 ? void 0 : JSON.stringify(body),
+			signal: AbortSignal.timeout(timeoutMs)
 		});
 	} catch {
 		error(503, "The game server is not responding. It may be waking up, so try again in a minute.");
@@ -36,10 +38,9 @@ function saveSession(cookies, token) {
 function clearSession(cookies) {
 	cookies.delete(SESSION_COOKIE, { path: "/" });
 }
-/** Only allows redirects to pages on this site, so a link can't send someone elsewhere after logging in. */
-function safeRedirect(target, fallback = "/games/battleship") {
+function safeRedirect(target, fallback = "/") {
 	return target && target.startsWith("/") && !target.startsWith("//") ? target : fallback;
 }
-export { saveSession as a, safeRedirect as i, api as n, clearSession as r, SESSION_COOKIE as t };
+export { saveSession as a, safeRedirect as i, api as n, API_URL as o, clearSession as r, SESSION_COOKIE as t };
 
 //# sourceMappingURL=api.js.map

@@ -1,5 +1,5 @@
 import { pt as resolve } from "../../../../../chunks/internal.js";
-import { a as derived, f as attr, h as escape_html, n as attr_style, o as ensure_array_like, s as head, t as attr_class, u as stringify } from "../../../../../chunks/server2.js";
+import { a as ensure_array_like, d as attr, i as derived, l as stringify, n as attr_style, o as head, p as escape_html, t as attr_class } from "../../../../../chunks/server2.js";
 import "../../../../../chunks/index-server.js";
 import "../../../../../chunks/forms.js";
 import "../../../../../chunks/navigation.js";
@@ -16,9 +16,6 @@ function ShotMark($$renderer, $$props) {
 // src/lib/components/battleship/BattleBoard.svelte
 function BattleBoard($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		/** "fleet" shows a player's own ships; "target" is the opponent's board, where you fire. */
-		/** When true, each square is a button, so keyboard focus stays put between turns. */
-		/** When false, the buttons are shown but can't fire (it's the opponent's turn). */
 		let { board, caption, kind, interactive = false, canFire = false } = $$props;
 		const columns = "ABCDEFGHIJ".split("");
 		const indexes = Array.from({ length: BOARD_SIZE }, (_, i) => i);

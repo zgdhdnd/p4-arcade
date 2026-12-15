@@ -18,11 +18,9 @@
 		{ route: '/contact', label: 'Contact' }
 	] as const;
 
-	// Battleship counts as current on the lobby and on every game page.
 	const isCurrent = (route: string) =>
 		route === '/' ? page.route.id === '/' : (page.route.id ?? '').startsWith(route);
 
-	// After logging in, come back to the page you were on.
 	const returnTo = $derived(`?redirectTo=${encodeURIComponent(page.url.pathname)}`);
 </script>
 
@@ -156,7 +154,6 @@
 		min-height: 2.25rem;
 	}
 
-	/* Below 70rem the seven links move to a bar along the bottom of the screen. */
 	@media (max-width: 70rem) {
 		:global(body) {
 			padding-bottom: 3.5rem;
@@ -196,7 +193,6 @@
 		}
 	}
 
-	/* On phones the links sit in two rows of three, and the logo drops its name. */
 	@media (max-width: 30rem) {
 		:global(body) {
 			padding-bottom: 6rem;
@@ -211,7 +207,6 @@
 			min-height: 3rem;
 		}
 
-		/* With two rows, a bar on top of the second row would look like it belongs to the first. */
 		.nav-link[aria-current='page']::after {
 			top: auto;
 			bottom: 6px;

@@ -5,11 +5,8 @@
 <script lang="ts">
 	import { cubicOut, elasticOut } from 'svelte/easing';
 
-	// Each mark has its own shape so hit, miss and sunk can be told apart without colour:
-	// a ring for a miss, a cross for a hit, and a boxed cross for a sunk ship.
 	let { mark }: { mark: Mark } = $props();
 
-	/** A splash that grows out from the middle. */
 	function splash(_node: Element) {
 		return {
 			duration: 450,
@@ -18,7 +15,6 @@
 		};
 	}
 
-	/** A hit bursts in large and twisted, then settles. */
 	function burst(_node: Element) {
 		return {
 			duration: 500,
@@ -27,7 +23,6 @@
 		};
 	}
 
-	/** A sinking ship shakes side to side. */
 	function shake(_node: Element) {
 		return {
 			duration: 600,

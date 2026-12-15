@@ -1,7 +1,5 @@
 import type { BattleshipBoard } from '@jakechen/arcade-core';
 
-/** Shapes of the data arcade-api sends back. */
-
 export interface User {
 	id: string;
 	email: string;
@@ -23,9 +21,7 @@ export interface GameSummary {
 
 export interface GameView extends GameSummary {
 	players: { id: string; username: string; ready: boolean }[];
-	/** The viewer's player id, or null for anyone who isn't playing. */
 	you: string | null;
-	/** Keyed by player id. The opponent's board only includes sunk ships. */
 	boards: Record<string, BattleshipBoard>;
 }
 

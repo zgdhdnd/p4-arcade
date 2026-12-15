@@ -9,7 +9,7 @@ return {
 	app_path: "_app",
 	assets: new Set(["images/2048-preview.svg","images/arcade-cabinet.avif","images/battleship-preview.svg","images/crossword-preview.png","images/favicon.svg","images/images.jpg","images/liars-dice-preview.svg","images/locked.jpg","robots.txt"]),
 	mime_types: {".svg":"image/svg+xml",".avif":"image/avif",".png":"image/png",".jpg":"image/jpeg",".txt":"text/plain"},
-	client: {start:"_app/immutable/entry/start.B9vMXjhE.js",app:"_app/immutable/entry/app.DGQ_wn52.js",imports:["_app/immutable/entry/start.B9vMXjhE.js","_app/immutable/entry/payload.DSmR2FwN.js","_app/immutable/chunks/CRzLMJPS.js","_app/immutable/chunks/B8AArYxR.js","_app/immutable/chunks/B3E32uoY.js","_app/immutable/chunks/hAO9wEQ1.js","_app/immutable/chunks/Dl--Q2n6.js","_app/immutable/chunks/Bh2B8VEH.js","_app/immutable/entry/app.DGQ_wn52.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
+	client: {start:"_app/immutable/entry/start.RlJ8eOqe.js",app:"_app/immutable/entry/app.2HhTJ7RE.js",imports:["_app/immutable/entry/start.RlJ8eOqe.js","_app/immutable/entry/payload.DSmR2FwN.js","_app/immutable/chunks/CRzLMJPS.js","_app/immutable/chunks/Be9Yv7pB.js","_app/immutable/chunks/BNP9vo3v.js","_app/immutable/chunks/hAO9wEQ1.js","_app/immutable/chunks/Dl--Q2n6.js","_app/immutable/chunks/Bh2B8VEH.js","_app/immutable/entry/app.2HhTJ7RE.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
 	
 	nodes: [
 		__memo(() => import('./nodes/0.js')),
@@ -24,7 +24,8 @@ return {
 		__memo(() => import('./nodes/9.js')),
 		__memo(() => import('./nodes/10.js')),
 		__memo(() => import('./nodes/11.js')),
-		__memo(() => import('./nodes/12.js'))
+		__memo(() => import('./nodes/12.js')),
+		__memo(() => import('./nodes/13.js'))
 	],
 	remotes: {
 		
@@ -94,25 +95,46 @@ return {
 			endpoint: null
 		},
 		{
+			id: "/games/liars-dice/[id]",
+			pattern: /^\/games\/liars-dice\/([^/]+?)\/?$/,
+			params: [{"name":"id","optional":false,"rest":false,"chained":false}],
+			page: { layouts: [0,], errors: [1,], leaf: 10 },
+			endpoint: null
+		},
+		{
 			id: "/login",
 			pattern: /^\/login\/?$/,
 			params: [],
-			page: { layouts: [0,], errors: [1,], leaf: 10 },
+			page: { layouts: [0,], errors: [1,], leaf: 11 },
 			endpoint: null
 		},
 		{
 			id: "/logout",
 			pattern: /^\/logout\/?$/,
 			params: [],
-			page: { layouts: [0,], errors: [1,], leaf: 11 },
+			page: { layouts: [0,], errors: [1,], leaf: 12 },
 			endpoint: null
 		},
 		{
 			id: "/register",
 			pattern: /^\/register\/?$/,
 			params: [],
-			page: { layouts: [0,], errors: [1,], leaf: 12 },
+			page: { layouts: [0,], errors: [1,], leaf: 13 },
 			endpoint: null
+		},
+		{
+			id: "/ticket",
+			pattern: /^\/ticket\/?$/,
+			params: [],
+			page: null,
+			endpoint: __memo(() => import('./entries/endpoints/ticket/_server.ts.js'))
+		},
+		{
+			id: "/wake",
+			pattern: /^\/wake\/?$/,
+			params: [],
+			page: null,
+			endpoint: __memo(() => import('./entries/endpoints/wake/_server.ts.js'))
 		}
 	],
 	prerendered_routes: new Set([]),

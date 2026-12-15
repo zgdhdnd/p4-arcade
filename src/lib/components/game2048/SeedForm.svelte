@@ -14,7 +14,7 @@
 		if (typed === null) return;
 		onplay(typed);
 		typed = null;
-		input.blur(); // Pressing Enter leaves focus here, which would stop the arrow keys moving tiles.
+		input.blur();
 	}
 </script>
 

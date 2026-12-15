@@ -6,7 +6,6 @@ var load = async ({ locals, params }) => {
 	if (!ok) error(status, data.error ?? "Could not load this game.");
 	return { game: data.game };
 };
-/** Sends one game action to the API and turns any refusal into a message for the page. */
 async function send(locals, path, body) {
 	if (!locals.user) redirect(303, "/login");
 	const { ok, status, data } = await api(path, {

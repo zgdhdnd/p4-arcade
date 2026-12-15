@@ -1,4 +1,4 @@
-import { f as attr, h as escape_html, l as spread_props, o as ensure_array_like, s as head } from "../../../chunks/server2.js";
+import { a as ensure_array_like, c as spread_props, d as attr, o as head, p as escape_html } from "../../../chunks/server2.js";
 // src/lib/components/contact/ContactCard.svelte
 function ContactCard($$renderer, $$props) {
 	let { channel, href, label, note } = $$props;

@@ -7,11 +7,8 @@
 		id: string;
 		title: string;
 		games: GameSummary[];
-		/** Shown when the list is empty. */
 		empty: string;
-		/** The logged-in user's id, if any. */
 		userId: string | null;
-		/** Offer a Join button instead of a link to watch. */
 		joinable?: boolean;
 	}
 

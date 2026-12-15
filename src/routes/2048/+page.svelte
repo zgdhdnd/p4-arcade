@@ -15,12 +15,10 @@
 		ArrowRight: 'right'
 	};
 
-	// The saved game is in localStorage, which only exists in the browser.
 	onMount(() => game.start());
 
 	function handleKey(event: KeyboardEvent) {
 		const direction = keys[event.key];
-		// Leave the arrow keys alone while typing a seed, and for browser shortcuts like Alt + Left.
 		if (!direction || event.altKey || event.target instanceof HTMLInputElement) return;
 
 		event.preventDefault();

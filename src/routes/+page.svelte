@@ -23,7 +23,7 @@
 		},
 		{
 			title: "Game 4: Liar's Dice",
-			description: 'Bid, bluff and call liar. Three to six friends share one computer.',
+			description: 'Bid, bluff and call liar. A live game for three to six friends.',
 			image: asset('images/liars-dice-preview.svg'),
 			href: resolve('/games/liars-dice')
 		}

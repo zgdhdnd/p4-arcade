@@ -1,15 +1,13 @@
 import { error, type Cookies } from '@sveltejs/kit';
 import { API_URL } from '$app/env/private';
 
-/**
- * Every call to arcade-api goes through here, on the SvelteKit server.
- * The browser never talks to the API directly.
- */
+const TIMEOUT_MS = 8_000;
 
 interface ApiOptions {
 	method?: 'GET' | 'POST';
 	body?: unknown;
 	token?: string | null;
+	timeoutMs?: number;
 }
 
 export interface ApiResult<T> {
@@ -20,7 +18,7 @@ export interface ApiResult<T> {
 
 export async function api<T = Record<string, unknown>>(
 	path: string,
-	{ method = 'GET', body, token }: ApiOptions = {}
+	{ method = 'GET', body, token, timeoutMs = TIMEOUT_MS }: ApiOptions = {}
 ): Promise<ApiResult<T>> {
 	const headers: Record<string, string> = { Accept: 'application/json' };
 	if (body !== undefined) headers['Content-Type'] = 'application/json';
@@ -31,10 +29,10 @@ export async function api<T = Record<string, unknown>>(
 		response = await fetch(`${API_URL}${path}`, {
 			method,
 			headers,
-			body: body === undefined ? undefined : JSON.stringify(body)
+			body: body === undefined ? undefined : JSON.stringify(body),
+			signal: AbortSignal.timeout(timeoutMs)
 		});
 	} catch {
-		// Render puts the free API to sleep, so the first request after a while can fail.
 		error(503, 'The game server is not responding. It may be waking up, so try again in a minute.');
 	}
 
@@ -57,7 +55,6 @@ export function clearSession(cookies: Cookies) {
 	cookies.delete(SESSION_COOKIE, { path: '/' });
 }
 
-/** Only allows redirects to pages on this site, so a link can't send someone elsewhere after logging in. */
-export function safeRedirect(target: string | null, fallback = '/games/battleship'): string {
+export function safeRedirect(target: string | null, fallback = '/'): string {
 	return target && target.startsWith('/') && !target.startsWith('//') ? target : fallback;
 }

@@ -1,7 +1,9 @@
 import { ft as asset, pt as resolve } from "../../chunks/internal.js";
-import { a as derived, f as attr, h as escape_html, o as ensure_array_like, u as stringify } from "../../chunks/server2.js";
+import { a as ensure_array_like, d as attr, i as derived, l as stringify, p as escape_html } from "../../chunks/server2.js";
 import { n as page, t as navigating } from "../../chunks/state.js";
 import "../../chunks/paths.js";
+import "../../chunks/index-server.js";
+import "../../chunks/navigation.js";
 // src/lib/components/layout/SiteHeader.svelte
 function SiteHeader($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
@@ -54,12 +56,24 @@ function SiteHeader($$renderer, $$props) {
 function SiteFooter($$renderer) {
 	$$renderer.push(`<footer class="site-footer svelte-1c5q26z"><p class="svelte-1c5q26z">© 2026 Jake Chen</p></footer>`);
 }
+// src/lib/components/layout/WakeBanner.svelte
+function WakeBanner($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let waking = page.status === 503;
+		$$renderer.push(`<div role="status">`);
+		if (waking) $$renderer.push(`<!--[0--><p class="banner svelte-cm90g9">Waking up the game server. This can take up to a minute.</p>`);
+		else $$renderer.push("<!--[-1-->");
+		$$renderer.push(`<!--]--></div>`);
+	});
+}
 // src/routes/+layout.svelte
 function _layout($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		let { data, children } = $$props;
 		$$renderer.push(`<a class="skip-link svelte-12qhfyh" href="#main">Skip to content</a> `);
 		SiteHeader($$renderer, { user: data.user });
+		$$renderer.push(`<!----> `);
+		WakeBanner($$renderer, {});
 		$$renderer.push(`<!----> `);
 		if (navigating.to) $$renderer.push(`<!--[0--><div class="loading svelte-12qhfyh" role="status"><span class="bar svelte-12qhfyh" aria-hidden="true"></span> <span class="visually-hidden">Loading…</span></div>`);
 		else $$renderer.push("<!--[-1-->");

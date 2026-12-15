@@ -2134,7 +2134,7 @@ function redirect_response(status, location) {
 * @param {Response} response
 */
 function with_version_header(response) {
-	response.headers.set("x-sveltekit-version", "1796965082826");
+	response.headers.set("x-sveltekit-version", "1796763621199");
 	return response;
 }
 /**

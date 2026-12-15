@@ -6,11 +6,8 @@
 	interface Props {
 		board: BattleshipBoard;
 		caption: string;
-		/** "fleet" shows a player's own ships; "target" is the opponent's board, where you fire. */
 		kind: 'fleet' | 'target';
-		/** When true, each square is a button, so keyboard focus stays put between turns. */
 		interactive?: boolean;
-		/** When false, the buttons are shown but can't fire (it's the opponent's turn). */
 		canFire?: boolean;
 	}
 
@@ -42,7 +39,6 @@
 		)
 	);
 
-	// Only one square is in the Tab order; the arrow keys move between squares.
 	let focusX = $state(0);
 	let focusY = $state(0);
 	let firing = $state(false);
@@ -69,14 +65,11 @@
 	use:enhance={({ cancel, formData, formElement }) => {
 		const cell = String(formData.get('cell'));
 		const [x, y] = cell.split(',').map(Number);
-		// The package checks the shot here too, so a repeat never reaches the server.
 		if (firing || !canFire || !isValidShot(board, x, y)) return cancel();
 		firing = true;
 		return async ({ update }) => {
 			await update({ reset: false });
 			firing = false;
-			// SvelteKit moves focus to the top of the page after a form succeeds;
-			// put it back on the square that was fired at so keyboard players keep their place.
 			formElement.querySelector<HTMLElement>(`[data-cell="${cell}"]`)?.focus();
 		};
 	}}

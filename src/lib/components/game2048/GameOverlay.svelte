@@ -10,7 +10,6 @@
 
 	let { title, message, children }: Props = $props();
 
-	// Moves keyboard users straight to the first button when the overlay appears.
 	function focusButton(node: HTMLElement) {
 		node.querySelector('button')?.focus();
 	}

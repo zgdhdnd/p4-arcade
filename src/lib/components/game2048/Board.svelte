@@ -33,7 +33,6 @@
 	}
 </script>
 
-<!-- Swiping is an extra for touch screens: the arrow keys and on-screen arrows do the same thing. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="board" onpointerdown={pointerDown} onpointerup={pointerUp}>
 	<div class="grid" aria-hidden="true">
@@ -100,7 +99,6 @@
 		background-color: rgb(255 255 255 / 0.55);
 	}
 
-	/* A tile is one cell wide. The transform places it, so changing its row or column slides it. */
 	.tile {
 		position: absolute;
 		width: calc((100% - 3 * var(--gap)) / 4);
@@ -121,7 +119,6 @@
 		color: var(--color-text);
 		font-family: var(--font-display);
 		font-weight: 700;
-		/* Longer numbers get a smaller font so they still fit. */
 		font-size: calc(30cqi / (var(--digits) + 1.2));
 	}
 

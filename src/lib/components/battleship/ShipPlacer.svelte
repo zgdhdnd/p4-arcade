@@ -10,8 +10,6 @@
 		type ShipName
 	} from '@jakechen/arcade-core';
 
-	// Starts from the fleet the server placed randomly. Players can drag ships around,
-	// or just lock in the random layout.
 	let { initialShips }: { initialShips: Ship[] } = $props();
 
 	// svelte-ignore state_referenced_locally
@@ -25,7 +23,6 @@
 
 	const where = (ship: Ship) => `${columns[ship.x]}${ship.y + 1}, ${ship.horizontal ? 'across' : 'down'}`;
 
-	/** Puts a ship at a spot if it fits there. Returns whether it did. */
 	function place(ship: Ship): boolean {
 		if (!canPlaceShip(ships, ship)) {
 			message = `The ${ship.name} doesn't fit there.`;
@@ -36,7 +33,6 @@
 		return true;
 	}
 
-	/** Places a docked ship in the first open spot, for keyboard users. */
 	function placeAnywhere(name: ShipName, size: number) {
 		for (const horizontal of [true, false]) {
 			for (let y = 0; y < BOARD_SIZE; y++) {
@@ -59,7 +55,6 @@
 		message = `${name} moved back to the dock.`;
 	}
 
-	// Dragging, with pointer events so it works with a mouse, a pen or a finger.
 	let grid: HTMLDivElement;
 	let drag = $state<{
 		name: ShipName;
@@ -68,7 +63,6 @@
 		grab: number;
 		x: number;
 		y: number;
-		/** Whether the pointer is over the board right now. */
 		over: boolean;
 	} | null>(null);
 	const preview = $derived(
@@ -81,7 +75,6 @@
 		const box = target.getBoundingClientRect();
 		const along = ship.horizontal ? (event.clientX - box.left) / box.width : (event.clientY - box.top) / box.height;
 		target.setPointerCapture(event.pointerId);
-		// `grab` is which square of the ship is under the pointer, so it doesn't jump.
 		drag = { ...ship, grab: Math.min(ship.size - 1, Math.floor(along * ship.size)), x: 0, y: 0, over: false };
 		moveDrag(event);
 	}
@@ -235,7 +228,6 @@
 		aspect-ratio: 1;
 		border-radius: var(--radius);
 		background-color: var(--sea);
-		/* Ten-by-ten grid lines. */
 		background-image:
 			linear-gradient(to right, var(--sea-line) 1px, transparent 1px),
 			linear-gradient(to bottom, var(--sea-line) 1px, transparent 1px);
@@ -267,7 +259,6 @@
 		opacity: 0.4;
 	}
 
-	/* Vertical ships read their name downwards so it fits. */
 	.ship.vertical span {
 		writing-mode: vertical-rl;
 	}

@@ -251,10 +251,12 @@
       "_internal.js",
       "_server2.js",
       "_state.js",
-      "_paths.js"
+      "_paths.js",
+      "_index-server.js",
+      "_navigation.js"
     ],
     "css": [
-      "_app/immutable/assets/_layout.asI_qK1a.css"
+      "_app/immutable/assets/_layout.DD3ocxXx.css"
     ]
   },
   "src/routes/+page.svelte": {
@@ -384,17 +386,56 @@
       "_api.js"
     ]
   },
+  "src/routes/games/liars-dice/+page.server.ts": {
+    "file": "entries/pages/games/liars-dice/_page.server.ts.js",
+    "name": "entries/pages/games/liars-dice/_page.server.ts",
+    "src": "src/routes/games/liars-dice/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_exports.js",
+      "_api.js"
+    ]
+  },
   "src/routes/games/liars-dice/+page.svelte": {
     "file": "entries/pages/games/liars-dice/_page.svelte.js",
     "name": "entries/pages/games/liars-dice/_page.svelte",
     "src": "src/routes/games/liars-dice/+page.svelte",
     "isEntry": true,
     "imports": [
+      "_internal.js",
       "_server2.js",
-      "_index-server.js"
+      "_forms.js",
+      "_paths.js"
     ],
     "css": [
-      "_app/immutable/assets/_page.xwr9Ylri.css"
+      "_app/immutable/assets/_page.Dpg_ITUK.css"
+    ]
+  },
+  "src/routes/games/liars-dice/[id]/+page.server.ts": {
+    "file": "entries/pages/games/liars-dice/_id_/_page.server.ts.js",
+    "name": "entries/pages/games/liars-dice/_id_/_page.server.ts",
+    "src": "src/routes/games/liars-dice/[id]/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_exports.js",
+      "_api.js"
+    ]
+  },
+  "src/routes/games/liars-dice/[id]/+page.svelte": {
+    "file": "entries/pages/games/liars-dice/_id_/_page.svelte.js",
+    "name": "entries/pages/games/liars-dice/_id_/_page.svelte",
+    "src": "src/routes/games/liars-dice/[id]/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_internal.js",
+      "_server2.js",
+      "_index-server.js",
+      "_navigation.js",
+      "_paths.js",
+      "_state.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.CkB9bHrf.css"
     ]
   },
   "src/routes/login/+page.server.ts": {
@@ -453,6 +494,26 @@
       "_paths.js",
       "_state.js",
       "_FormField.js"
+    ]
+  },
+  "src/routes/ticket/+server.ts": {
+    "file": "entries/endpoints/ticket/_server.ts.js",
+    "name": "entries/endpoints/ticket/_server.ts",
+    "src": "src/routes/ticket/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_exports.js",
+      "_api.js"
+    ]
+  },
+  "src/routes/wake/+server.ts": {
+    "file": "entries/endpoints/wake/_server.ts.js",
+    "name": "entries/endpoints/wake/_server.ts",
+    "src": "src/routes/wake/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_exports.js",
+      "_api.js"
     ]
   }
 }

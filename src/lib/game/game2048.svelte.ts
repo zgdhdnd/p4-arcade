@@ -42,10 +42,6 @@ function loadGame(): SavedGame | null {
 	}
 }
 
-/**
- * The game shared by every 2048 component. The rules come from arcade-core;
- * this class adds tile ids for the keyed each block, the scores, the seed and saving.
- */
 class Game2048 {
 	tiles = $state<Tile[]>([]);
 	score = $state(0);
@@ -57,7 +53,6 @@ class Game2048 {
 	won = $derived(this.board.flat().some((value) => value >= 2048));
 	over = $derived(this.tiles.length > 0 && !hasMoves(this.board));
 	showWin = $derived(this.won && !this.keepPlaying);
-	/** Read out by the page's aria-live region. */
 	status = $derived.by(() => {
 		if (this.showWin) return `You made 2048! Score ${this.score}.`;
 		if (this.over) return `Game over. Final score ${this.score}.`;
@@ -67,7 +62,6 @@ class Game2048 {
 	#nextId = 1;
 	#spawns = 0;
 
-	/** Restores the saved game, or starts a new one. */
 	start() {
 		if (this.tiles.length > 0) return;
 
@@ -106,7 +100,6 @@ class Game2048 {
 		const result = slide(this.board, direction);
 		if (!result.changed) return;
 
-		// Tiles that merged away disappear. The rest take their new cell and value.
 		this.tiles = result.moves
 			.filter((move) => !move.merged)
 			.map(({ from, to }) => {
@@ -120,13 +113,11 @@ class Game2048 {
 		this.#save();
 	}
 
-	/** Each spawn gets its own generator, so a saved game only needs the seed and a count. */
 	#spawnTile() {
 		this.#addTiles(spawn(this.board, seededRng(this.seed + this.#spawns)));
 		this.#spawns += 1;
 	}
 
-	/** Adds a tile for every number in `board` that isn't on the current board. */
 	#addTiles(board: Board) {
 		const current = this.board;
 		board.forEach((row, r) => {

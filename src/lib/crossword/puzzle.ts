@@ -1,19 +1,14 @@
-/** The Dev Mini crossword. Each clue says where its word starts; the grid is built from them. */
-
 export interface Clue {
 	number: number;
 	row: number;
 	col: number;
 	answer: string;
-	/** Text between backticks is shown as code. */
 	text: string;
 }
 
 export interface CrosswordCell {
 	id: number;
-	/** The letter that belongs here, or '' for a black square. */
 	answer: string;
-	/** The little number in the corner, if a word starts here. */
 	number?: number;
 	label?: string;
 }

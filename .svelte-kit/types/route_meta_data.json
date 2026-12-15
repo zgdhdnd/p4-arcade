@@ -27,6 +27,11 @@
 		"src/routes/games/battleship/[id]/version/+server.ts"
 	],
 	"/games/liars-dice": [
+		"src/routes/games/liars-dice/+page.server.ts",
+		"src/routes/+layout.server.ts"
+	],
+	"/games/liars-dice/[id]": [
+		"src/routes/games/liars-dice/[id]/+page.server.ts",
 		"src/routes/+layout.server.ts"
 	],
 	"/login": [
@@ -40,5 +45,11 @@
 	"/register": [
 		"src/routes/register/+page.server.ts",
 		"src/routes/+layout.server.ts"
+	],
+	"/ticket": [
+		"src/routes/ticket/+server.ts"
+	],
+	"/wake": [
+		"src/routes/wake/+server.ts"
 	]
 }

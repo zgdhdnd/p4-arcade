@@ -1,9 +1,8 @@
-import { a as derived, f as attr, h as escape_html, r as attributes, u as stringify } from "./server2.js";
+import { d as attr, i as derived, l as stringify, p as escape_html, r as attributes } from "./server2.js";
 // src/lib/components/auth/AuthPanel.svelte
 function AuthPanel($$renderer, $$props) {
-	/** A server error for the whole form, shown above the fields. */
 	let { title, message, children, footer } = $$props;
-	$$renderer.push(`<div class="panel svelte-q3fhgz"><p class="eyebrow">Battleship</p> <h1>${escape_html(title)}</h1> `);
+	$$renderer.push(`<div class="panel svelte-q3fhgz"><p class="eyebrow">The Arcade</p> <h1>${escape_html(title)}</h1> `);
 	if (message) $$renderer.push(`<!--[0--><p class="message svelte-q3fhgz" role="alert">${escape_html(message)}</p>`);
 	else $$renderer.push("<!--[-1-->");
 	$$renderer.push(`<!--]--> `);

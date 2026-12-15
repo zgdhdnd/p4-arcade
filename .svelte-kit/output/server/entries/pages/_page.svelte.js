@@ -1,9 +1,8 @@
 import { ft as asset, pt as resolve } from "../../chunks/internal.js";
-import { f as attr, h as escape_html, l as spread_props, o as ensure_array_like, s as head, t as attr_class } from "../../chunks/server2.js";
+import { a as ensure_array_like, c as spread_props, d as attr, o as head, p as escape_html, t as attr_class } from "../../chunks/server2.js";
 import "../../chunks/paths.js";
 // src/lib/components/home/GameCard.svelte
 function GameCard($$renderer, $$props) {
-	/** Leave out for a cabinet that isn't plugged in yet. */
 	let { title, description, image, href } = $$props;
 	$$renderer.push(`<article${attr_class("card svelte-1cva2e4", void 0, { "locked": !href })}><img${attr("src", image)} width="240" height="150" alt="" class="svelte-1cva2e4"/> <h3 class="svelte-1cva2e4">`);
 	if (href) $$renderer.push(`<!--[0--><a${attr("href", href)} class="svelte-1cva2e4">${escape_html(title)}</a>`);
@@ -34,7 +33,7 @@ function _page($$renderer, $$props) {
 			},
 			{
 				title: "Game 4: Liar's Dice",
-				description: "Bid, bluff and call liar. Three to six friends share one computer.",
+				description: "Bid, bluff and call liar. A live game for three to six friends.",
 				image: asset("images/liars-dice-preview.svg"),
 				href: resolve("/games/liars-dice")
 			}

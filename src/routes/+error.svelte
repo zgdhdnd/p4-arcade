@@ -6,9 +6,15 @@
 		401: 'Log in to see this',
 		403: "This isn't your game",
 		404: 'Page not found',
+		409: "You can't join this game",
 		503: 'The game server is asleep'
 	};
 	const title = $derived(titles[page.status] ?? 'Something went wrong');
+	const lobby = $derived(
+		page.url.pathname.startsWith('/games/liars-dice')
+			? { href: resolve('/games/liars-dice'), name: "Liar's Dice" }
+			: { href: resolve('/games/battleship'), name: 'Battleship' }
+	);
 </script>
 
 <svelte:head>
@@ -25,7 +31,7 @@
 	{:else if page.status === 503}
 		<a class="button" href={page.url.pathname}>Try again</a>
 	{/if}
-	<a class="button button--secondary" href={resolve('/games/battleship')}>Back to Battleship</a>
+	<a class="button button--secondary" href={lobby.href}>Back to {lobby.name}</a>
 	<a class="button button--secondary" href={resolve('/')}>Home</a>
 </p>
 

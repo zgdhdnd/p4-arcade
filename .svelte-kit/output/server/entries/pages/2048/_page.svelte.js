@@ -1,4 +1,4 @@
-import { a as derived, f as attr, h as escape_html, n as attr_style, o as ensure_array_like, s as head, t as attr_class, u as stringify } from "../../../chunks/server2.js";
+import { a as ensure_array_like, d as attr, i as derived, l as stringify, n as attr_style, o as head, p as escape_html, t as attr_class } from "../../../chunks/server2.js";
 import "../../../chunks/index-server.js";
 import { createBoard, hasMoves, seededRng, slide, spawn } from "@jakechen/arcade-core";
 // src/lib/game/game2048.svelte.ts
@@ -15,10 +15,6 @@ function loadGame() {
 		return null;
 	}
 }
-/**
-* The game shared by every 2048 component. The rules come from arcade-core;
-* this class adds tile ids for the keyed each block, the scores, the seed and saving.
-*/
 var Game2048 = class {
 	tiles = [];
 	score = 0;
@@ -111,12 +107,10 @@ var Game2048 = class {
 		this.#spawnTile();
 		this.#save();
 	}
-	/** Each spawn gets its own generator, so a saved game only needs the seed and a count. */
 	#spawnTile() {
 		this.#addTiles(spawn(this.board, seededRng(this.seed + this.#spawns)));
 		this.#spawns += 1;
 	}
-	/** Adds a tile for every number in `board` that isn't on the current board. */
 	#addTiles(board) {
 		const current = this.board;
 		board.forEach((row, r) => {

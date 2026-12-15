@@ -1,13 +1,10 @@
 import { pt as resolve } from "../../../../chunks/internal.js";
-import { a as derived, f as attr, h as escape_html, o as ensure_array_like, s as head, t as attr_class, u as stringify } from "../../../../chunks/server2.js";
+import { a as ensure_array_like, d as attr, i as derived, l as stringify, o as head, p as escape_html, t as attr_class } from "../../../../chunks/server2.js";
 import "../../../../chunks/forms.js";
 import "../../../../chunks/paths.js";
 // src/lib/components/battleship/GameList.svelte
 function GameList($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		/** Shown when the list is empty. */
-		/** The logged-in user's id, if any. */
-		/** Offer a Join button instead of a link to watch. */
 		let { id, title, games, empty, userId, joinable = false } = $$props;
 		let joining = null;
 		function describe(game) {

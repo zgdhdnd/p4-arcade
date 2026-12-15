@@ -28,7 +28,7 @@
 	.die {
 		display: block;
 		width: 100%;
-		max-width: 4rem;
+		max-width: 3rem;
 		fill: var(--die-pip);
 	}
 

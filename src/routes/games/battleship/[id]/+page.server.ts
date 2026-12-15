@@ -12,7 +12,6 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	return { game: data.game };
 };
 
-/** Sends one game action to the API and turns any refusal into a message for the page. */
 async function send(locals: App.Locals, path: string, body?: unknown) {
 	if (!locals.user) redirect(303, '/login');
 	const { ok, status, data } = await api(path, { method: 'POST', token: locals.token, body });
@@ -34,7 +33,6 @@ export const actions: Actions = {
 	},
 
 	shot: async ({ locals, params, request }) => {
-		// Each square is a submit button whose value is "x,y".
 		const [x, y] = String((await request.formData()).get('cell') ?? '').split(',').map(Number);
 		return send(locals, `/api/games/${encodeURIComponent(params.id)}/shots`, { x, y });
 	}

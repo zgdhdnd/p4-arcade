@@ -3,7 +3,6 @@
 
 	interface Props {
 		title: string;
-		/** A server error for the whole form, shown above the fields. */
 		message?: string;
 		children: Snippet;
 		footer: Snippet;
@@ -13,7 +12,7 @@
 </script>
 
 <div class="panel">
-	<p class="eyebrow">Battleship</p>
+	<p class="eyebrow">The Arcade</p>
 	<h1>{title}</h1>
 	{#if message}
 		<p class="message" role="alert">{message}</p>

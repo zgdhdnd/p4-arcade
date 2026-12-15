@@ -3,7 +3,6 @@
 		title: string;
 		description: string;
 		image: string;
-		/** Leave out for a cabinet that isn't plugged in yet. */
 		href?: string;
 	}
 
@@ -29,7 +28,6 @@
 		transition: transform 0.15s, box-shadow 0.15s;
 	}
 
-	/* The whole card is clickable, but only the heading link is announced. */
 	.card:not(.locked):hover {
 		transform: translateY(-2px);
 		box-shadow: 0 6px 18px rgb(26 23 38 / 0.08);
