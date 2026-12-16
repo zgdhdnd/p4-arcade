@@ -1,1 +1,1 @@
-export { default as component } from "../../../../../src/routes/high-score/+page.svelte";
+export { default as component } from "../../../../../src/routes/games/liars-dice/[id]/+page.svelte";

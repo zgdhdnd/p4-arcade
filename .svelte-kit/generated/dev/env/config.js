@@ -20,4 +20,4 @@ export function set_env(env) {
 	handle_issues(issues);
 }
 
-set_env({});
+set_env({API_URL:"http://localhost:3977"});

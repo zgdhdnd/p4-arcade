@@ -256,7 +256,7 @@
       "_navigation.js"
     ],
     "css": [
-      "_app/immutable/assets/_layout.BAuVfBbp.css"
+      "_app/immutable/assets/_layout.T3v1OoYt.css"
     ]
   },
   "src/routes/+page.svelte": {
@@ -298,6 +298,21 @@
     ],
     "css": [
       "_app/immutable/assets/_page.B5dyS_70.css"
+    ]
+  },
+  "src/routes/chat/+page.svelte": {
+    "file": "entries/pages/chat/_page.svelte.js",
+    "name": "entries/pages/chat/_page.svelte",
+    "src": "src/routes/chat/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_internal.js",
+      "_server2.js",
+      "_index-server.js",
+      "_paths.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.BvDUpPqL.css"
     ]
   },
   "src/routes/contact/+page.svelte": {

@@ -14,7 +14,9 @@ export const nodes = [
 	() => import('./nodes/10'),
 	() => import('./nodes/11'),
 	() => import('./nodes/12'),
-	() => import('./nodes/13')
+	() => import('./nodes/13'),
+	() => import('./nodes/14'),
+	() => import('./nodes/15')
 ];
 
 export const server_loads = [0];
@@ -23,15 +25,17 @@ export const dictionary = {
 		"/": [2],
 		"/2048": [3],
 		"/about": [4],
-		"/contact": [5],
-		"/crossword": [6],
-		"/games/battleship": [~7],
-		"/games/battleship/[id]": [~8],
-		"/games/liars-dice": [~9],
-		"/games/liars-dice/[id]": [~10],
-		"/login": [~11],
-		"/logout": [~12],
-		"/register": [~13]
+		"/chat": [5],
+		"/contact": [6],
+		"/crossword": [7],
+		"/games/battleship": [~8],
+		"/games/battleship/[id]": [~9],
+		"/games/liars-dice": [~10],
+		"/games/liars-dice/[id]": [~11],
+		"/high-score": [~12],
+		"/login": [~13],
+		"/logout": [~14],
+		"/register": [~15]
 	};
 
 export const hooks = {

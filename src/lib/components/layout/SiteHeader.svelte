@@ -15,6 +15,7 @@
 		{ route: '/games/battleship', label: 'Battleship' },
 		{ route: '/games/liars-dice', label: "Liar's Dice" },
 		{ route: '/high-score', label: 'High Scores' },
+		{ route: '/chat', label: 'Chat' },
 		{ route: '/about', label: 'About' },
 		{ route: '/contact', label: 'Contact' }
 	] as const;
@@ -155,7 +156,7 @@
 		min-height: 2.25rem;
 	}
 
-	@media (max-width: 80rem) {
+	@media (max-width: 84rem) {
 		:global(body) {
 			padding-bottom: 3.5rem;
 		}
@@ -201,11 +202,13 @@
 
 		.nav-list {
 			display: grid;
-			grid-template-columns: repeat(4, 1fr);
+			grid-template-columns: repeat(5, 1fr);
 		}
 
 		.nav-link {
 			min-height: 3rem;
+			font-size: 0.75rem;
+			text-align: center;
 		}
 
 		.nav-link[aria-current='page']::after {

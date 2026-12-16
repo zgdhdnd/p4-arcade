@@ -34,6 +34,10 @@ function SiteHeader($$renderer, $$props) {
 				label: "High Scores"
 			},
 			{
+				route: "/chat",
+				label: "Chat"
+			},
+			{
 				route: "/about",
 				label: "About"
 			},
