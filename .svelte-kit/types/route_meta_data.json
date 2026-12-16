@@ -34,6 +34,10 @@
 		"src/routes/games/liars-dice/[id]/+page.server.ts",
 		"src/routes/+layout.server.ts"
 	],
+	"/high-score": [
+		"src/routes/high-score/+page.server.ts",
+		"src/routes/+layout.server.ts"
+	],
 	"/login": [
 		"src/routes/login/+page.server.ts",
 		"src/routes/+layout.server.ts"

@@ -30,6 +30,10 @@ function SiteHeader($$renderer, $$props) {
 				label: "Liar's Dice"
 			},
 			{
+				route: "/high-score",
+				label: "High Scores"
+			},
+			{
 				route: "/about",
 				label: "About"
 			},

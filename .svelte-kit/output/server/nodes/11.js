@@ -1,10 +1,10 @@
-import * as server from '../entries/pages/login/_page.server.ts.js';
+import * as server from '../entries/pages/high-score/_page.server.ts.js';
 
 export const index = 11;
 let component_cache;
-export const component = async () => component_cache ??= (await import('../entries/pages/login/_page.svelte.js')).default;
+export const component = async () => component_cache ??= (await import('../entries/pages/high-score/_page.svelte.js')).default;
 export { server };
-export const server_id = "src/routes/login/+page.server.ts";
-export const imports = ["_app/immutable/nodes/11.DgsYRU33.js","_app/immutable/chunks/hAO9wEQ1.js","_app/immutable/chunks/Dl--Q2n6.js","_app/immutable/entry/payload.DSmR2FwN.js","_app/immutable/chunks/Bh2B8VEH.js","_app/immutable/chunks/B9qytYIh.js","_app/immutable/chunks/BNP9vo3v.js","_app/immutable/chunks/Dl-f54hP.js","_app/immutable/chunks/DitD0XYl.js","_app/immutable/chunks/DUoRmJNj.js"];
-export const stylesheets = ["_app/immutable/assets/FormField.CJrZ4Nlt.css"];
+export const server_id = "src/routes/high-score/+page.server.ts";
+export const imports = ["_app/immutable/nodes/11.BCJDXhxM.js","_app/immutable/chunks/hAO9wEQ1.js"];
+export const stylesheets = ["_app/immutable/assets/11.qvjue2ml.css"];
 export const fonts = [];

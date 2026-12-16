@@ -256,7 +256,7 @@
       "_navigation.js"
     ],
     "css": [
-      "_app/immutable/assets/_layout.DD3ocxXx.css"
+      "_app/immutable/assets/_layout.BAuVfBbp.css"
     ]
   },
   "src/routes/+page.svelte": {
@@ -436,6 +436,28 @@
     ],
     "css": [
       "_app/immutable/assets/_page.CkB9bHrf.css"
+    ]
+  },
+  "src/routes/high-score/+page.server.ts": {
+    "file": "entries/pages/high-score/_page.server.ts.js",
+    "name": "entries/pages/high-score/_page.server.ts",
+    "src": "src/routes/high-score/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_exports.js",
+      "_api.js"
+    ]
+  },
+  "src/routes/high-score/+page.svelte": {
+    "file": "entries/pages/high-score/_page.svelte.js",
+    "name": "entries/pages/high-score/_page.svelte",
+    "src": "src/routes/high-score/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server2.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.qvjue2ml.css"
     ]
   },
   "src/routes/login/+page.server.ts": {

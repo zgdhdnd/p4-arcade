@@ -14,6 +14,7 @@
 		{ route: '/2048', label: '2048' },
 		{ route: '/games/battleship', label: 'Battleship' },
 		{ route: '/games/liars-dice', label: "Liar's Dice" },
+		{ route: '/high-score', label: 'High Scores' },
 		{ route: '/about', label: 'About' },
 		{ route: '/contact', label: 'Contact' }
 	] as const;
@@ -154,7 +155,7 @@
 		min-height: 2.25rem;
 	}
 
-	@media (max-width: 70rem) {
+	@media (max-width: 80rem) {
 		:global(body) {
 			padding-bottom: 3.5rem;
 		}
@@ -193,7 +194,7 @@
 		}
 	}
 
-	@media (max-width: 30rem) {
+	@media (max-width: 36rem) {
 		:global(body) {
 			padding-bottom: 6rem;
 		}

@@ -8,9 +8,9 @@ function __memo(fn) {
 return {
 	app_dir: "_app",
 	app_path: "_app",
-	assets: new Set(["images/2048-preview.svg","images/arcade-cabinet.avif","images/battleship-preview.svg","images/crossword-preview.png","images/favicon.svg","images/images.jpg","images/liars-dice-preview.svg","images/locked.jpg","robots.txt"]),
+	assets: new Set(["images/2048-preview.svg","images/arcade-cabinet.avif","images/battleship-preview.svg","images/crossword-preview.png","images/favicon.svg","images/images.jpg","images/liars-dice-preview.svg","robots.txt"]),
 	mime_types: {".svg":"image/svg+xml",".avif":"image/avif",".png":"image/png",".jpg":"image/jpeg",".txt":"text/plain"},
-	client: {start:"_app/immutable/entry/start.RlJ8eOqe.js",app:"_app/immutable/entry/app.2HhTJ7RE.js",imports:["_app/immutable/entry/start.RlJ8eOqe.js","_app/immutable/entry/payload.DSmR2FwN.js","_app/immutable/chunks/CRzLMJPS.js","_app/immutable/chunks/Be9Yv7pB.js","_app/immutable/chunks/BNP9vo3v.js","_app/immutable/chunks/hAO9wEQ1.js","_app/immutable/chunks/Dl--Q2n6.js","_app/immutable/chunks/Bh2B8VEH.js","_app/immutable/entry/app.2HhTJ7RE.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
+	client: {start:"_app/immutable/entry/start.RlJ8eOqe.js",app:"_app/immutable/entry/app.Cb0sH5LI.js",imports:["_app/immutable/entry/start.RlJ8eOqe.js","_app/immutable/entry/payload.DSmR2FwN.js","_app/immutable/chunks/CRzLMJPS.js","_app/immutable/chunks/Be9Yv7pB.js","_app/immutable/chunks/BNP9vo3v.js","_app/immutable/chunks/hAO9wEQ1.js","_app/immutable/chunks/Dl--Q2n6.js","_app/immutable/chunks/Bh2B8VEH.js","_app/immutable/entry/app.Cb0sH5LI.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
 	
 	nodes: [
 		__memo(() => import('./nodes/0.js')),
@@ -26,7 +26,8 @@ return {
 		__memo(() => import('./nodes/10.js')),
 		__memo(() => import('./nodes/11.js')),
 		__memo(() => import('./nodes/12.js')),
-		__memo(() => import('./nodes/13.js'))
+		__memo(() => import('./nodes/13.js')),
+		__memo(() => import('./nodes/14.js'))
 	],
 	remotes: {
 		
@@ -103,24 +104,31 @@ return {
 			endpoint: null
 		},
 		{
+			id: "/high-score",
+			pattern: /^\/high-score\/?$/,
+			params: [],
+			page: { layouts: [0,], errors: [1,], leaf: 11 },
+			endpoint: null
+		},
+		{
 			id: "/login",
 			pattern: /^\/login\/?$/,
 			params: [],
-			page: { layouts: [0,], errors: [1,], leaf: 11 },
+			page: { layouts: [0,], errors: [1,], leaf: 12 },
 			endpoint: null
 		},
 		{
 			id: "/logout",
 			pattern: /^\/logout\/?$/,
 			params: [],
-			page: { layouts: [0,], errors: [1,], leaf: 12 },
+			page: { layouts: [0,], errors: [1,], leaf: 13 },
 			endpoint: null
 		},
 		{
 			id: "/register",
 			pattern: /^\/register\/?$/,
 			params: [],
-			page: { layouts: [0,], errors: [1,], leaf: 13 },
+			page: { layouts: [0,], errors: [1,], leaf: 14 },
 			endpoint: null
 		},
 		{
