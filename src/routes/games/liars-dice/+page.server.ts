@@ -1,5 +1,5 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import type { RoomLists, RoomLookup } from '@jakechen/arcade-core';
+import type { RoomLists, RoomLookup } from '@zgdhdnd/arcade-core';
 import { api } from '#lib/server/api.js';
 import type { Actions, PageServerLoad } from './$types';
 

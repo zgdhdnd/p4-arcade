@@ -26,6 +26,6 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
-		"@jakechen/arcade-core": "^1.3.0"
+		"@zgdhdnd/arcade-core": "1.4.0"
 	}
 }

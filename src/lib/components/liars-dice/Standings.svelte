@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { FinishedGame } from '@jakechen/arcade-core';
+	import type { FinishedGame } from '@zgdhdnd/arcade-core';
 
 	let { game }: { game: FinishedGame } = $props();
 

@@ -8,7 +8,7 @@
 		isValidFleet,
 		type Ship,
 		type ShipName
-	} from '@jakechen/arcade-core';
+	} from '@zgdhdnd/arcade-core';
 
 	let { initialShips }: { initialShips: Ship[] } = $props();
 

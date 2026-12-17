@@ -1,4 +1,4 @@
-import type { BattleshipBoard } from '@jakechen/arcade-core';
+import type { BattleshipBoard } from '@zgdhdnd/arcade-core';
 
 export interface User {
 	id: string;

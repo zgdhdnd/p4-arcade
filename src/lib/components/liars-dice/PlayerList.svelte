@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { RoomState } from '@jakechen/arcade-core';
+	import type { RoomState } from '@zgdhdnd/arcade-core';
 
 	let { room }: { room: RoomState } = $props();
 

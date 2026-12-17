@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { WILD, type Face } from '@jakechen/arcade-core';
+	import { WILD, type Face } from '@zgdhdnd/arcade-core';
 
 	let { face, highlight = false }: { face: Face; highlight?: boolean } = $props();
 

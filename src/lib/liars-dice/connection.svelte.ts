@@ -1,4 +1,4 @@
-import type { Bid, ClientMessage, RoomState, ServerMessage } from '@jakechen/arcade-core';
+import type { Bid, ClientMessage, RoomState, ServerMessage } from '@zgdhdnd/arcade-core';
 
 const PING_MS = 10_000;
 const PONG_MS = 5_000;

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { LIARS_DICE, type RoomState } from '@jakechen/arcade-core';
+	import { LIARS_DICE, type RoomState } from '@zgdhdnd/arcade-core';
 
 	let { room, onstart }: { room: RoomState; onstart: () => void } = $props();
 

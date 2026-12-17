@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { scale } from 'svelte/transition';
 	import type { Snippet } from 'svelte';
-	import type { Direction } from '@jakechen/arcade-core';
+	import type { Direction } from '@zgdhdnd/arcade-core';
 	import type { Tile } from '#lib/game/game2048.svelte.js';
 
 	interface Props {

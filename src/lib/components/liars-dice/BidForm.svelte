@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { FACES, isLegalBid, lowestRaise, type Bid, type Face, type RoomState } from '@jakechen/arcade-core';
+	import { FACES, isLegalBid, lowestRaise, type Bid, type Face, type RoomState } from '@zgdhdnd/arcade-core';
 	import { bidText } from '#lib/liars-dice/text.js';
 	import Die from './Die.svelte';
 

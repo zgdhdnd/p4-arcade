@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { BOARD_SIZE, isSunk, isValidShot, shipAt, type BattleshipBoard } from '@jakechen/arcade-core';
+	import { BOARD_SIZE, isSunk, isValidShot, shipAt, type BattleshipBoard } from '@zgdhdnd/arcade-core';
 	import ShotMark, { type Mark } from './ShotMark.svelte';
 
 	interface Props {

@@ -1,4 +1,4 @@
-import { LIARS_DICE, type Bid, type RoomState, type RoundResult } from '@jakechen/arcade-core';
+import { LIARS_DICE, type Bid, type RoomState, type RoundResult } from '@zgdhdnd/arcade-core';
 
 const dice = (count: number) => `${count} ${count === 1 ? 'die' : 'dice'}`;
 

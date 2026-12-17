@@ -1,6 +1,6 @@
 import { a as ensure_array_like, d as attr, i as derived, l as stringify, n as attr_style, o as head, p as escape_html, t as attr_class } from "../../../chunks/server2.js";
 import "../../../chunks/index-server.js";
-import { createBoard, hasMoves, seededRng, slide, spawn } from "@jakechen/arcade-core";
+import { createBoard, hasMoves, seededRng, slide, spawn } from "@zgdhdnd/arcade-core";
 // src/lib/game/game2048.svelte.ts
 var STORAGE_KEY = "arcade-2048";
 function boardFrom(tiles) {

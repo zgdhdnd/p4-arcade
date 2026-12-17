@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { Direction } from '@jakechen/arcade-core';
+	import type { Direction } from '@zgdhdnd/arcade-core';
 	import { game } from '#lib/game/game2048.svelte.js';
 	import Board from '#lib/components/game2048/Board.svelte';
 	import ScoreBox from '#lib/components/game2048/ScoreBox.svelte';

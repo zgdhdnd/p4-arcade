@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import { LIARS_DICE } from '@jakechen/arcade-core';
+	import { LIARS_DICE } from '@zgdhdnd/arcade-core';
 	import type { PageProps, SubmitFunction } from './$types';
 
 	let { data, form }: PageProps = $props();

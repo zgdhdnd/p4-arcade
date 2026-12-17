@@ -2,7 +2,7 @@ import { pt as resolve } from "../../../../chunks/internal.js";
 import { a as ensure_array_like, d as attr, l as stringify, o as head, p as escape_html } from "../../../../chunks/server2.js";
 import "../../../../chunks/forms.js";
 import "../../../../chunks/paths.js";
-import { LIARS_DICE } from "@jakechen/arcade-core";
+import { LIARS_DICE } from "@zgdhdnd/arcade-core";
 // src/routes/games/liars-dice/+page.svelte
 function _page($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {

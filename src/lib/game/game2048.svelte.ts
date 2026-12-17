@@ -6,7 +6,7 @@ import {
 	spawn,
 	type Board,
 	type Direction
-} from '@jakechen/arcade-core';
+} from '@zgdhdnd/arcade-core';
 
 const STORAGE_KEY = 'arcade-2048';
 

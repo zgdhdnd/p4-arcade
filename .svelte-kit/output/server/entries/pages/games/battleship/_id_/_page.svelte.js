@@ -4,7 +4,7 @@ import "../../../../../chunks/index-server.js";
 import "../../../../../chunks/forms.js";
 import "../../../../../chunks/navigation.js";
 import "../../../../../chunks/paths.js";
-import { BOARD_SIZE, FLEET, canPlaceShip, isSunk, isValidFleet, shipAt } from "@jakechen/arcade-core";
+import { BOARD_SIZE, FLEET, canPlaceShip, isSunk, isValidFleet, shipAt } from "@zgdhdnd/arcade-core";
 // src/lib/components/battleship/ShotMark.svelte
 function ShotMark($$renderer, $$props) {
 	let { mark } = $$props;

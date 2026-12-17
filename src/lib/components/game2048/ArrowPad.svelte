@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Direction } from '@jakechen/arcade-core';
+	import type { Direction } from '@zgdhdnd/arcade-core';
 
 	let { onmove }: { onmove: (direction: Direction) => void } = $props();
 

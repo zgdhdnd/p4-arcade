@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { WILD, type RoomState, type RoundResult } from '@jakechen/arcade-core';
+	import { WILD, type RoomState, type RoundResult } from '@zgdhdnd/arcade-core';
 	import { nameOf, resultText } from '#lib/liars-dice/text.js';
 	import Die from './Die.svelte';
 
