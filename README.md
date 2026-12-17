@@ -7,10 +7,10 @@ The project spans three repositories:
 | Repository | What it is |
 | --- | --- |
 | **arcade** (this one) | The SvelteKit app: pages, components, and the server code that talks to the API |
-| **arcade-api** | The Hono and MongoDB backend: accounts, Battleship, and the WebSocket services for Liar's Dice and the chat. _Add its GitHub URL here_ |
+| **arcade-api** | The Hono and MongoDB backend: accounts, Battleship, and the WebSocket services for Liar's Dice and the chat. https://github.com/zgdhdnd/p4-arcade-api |
 | **@zgdhdnd/arcade-core** | The npm package with the rules of the games and the types of the socket messages. https://www.npmjs.com/package/@zgdhdnd/arcade-core |
 
-- Live site: _add your Render URL here_
+- Live site: https://p4-arcade.onrender.com
 
 ## Pages
 
@@ -140,8 +140,8 @@ To play as several people on one computer, use a different address for each, suc
 
 | Name | Meaning |
 | --- | --- |
-| `API_URL` | arcade-api's public URL, for example `https://arcade-api.onrender.com`. Browsers open their WebSocket here too, so it can't be a private address. Defaults to `http://localhost:3000` |
-| `ORIGIN` | This site's own public URL, for example `https://arcade.onrender.com`. adapter-node needs it so form posts pass SvelteKit's CSRF check |
+| `API_URL` | arcade-api's public URL, `https://p4-arcade-api.onrender.com`. Browsers open their WebSocket here too, so it can't be a private address. Defaults to `http://localhost:3000` |
+| `ORIGIN` | This site's own public URL, `https://p4-arcade.onrender.com`. adapter-node needs it so form posts pass SvelteKit's CSRF check |
 | `PORT` | Set by Render |
 
 See `.env.example`. Never commit a real `.env`.
@@ -150,7 +150,7 @@ See `.env.example`. Never commit a real `.env`.
 
 Deploy arcade-api first, then create a **Web Service** for this repository:
 
-- Build command: `npm install && npm run build`
+- Build command: `npm ci --include=dev && npm run build`
 - Start command: `node build`
 - Environment: `API_URL` (the API's Render URL) and `ORIGIN` (this service's own Render URL)
 
