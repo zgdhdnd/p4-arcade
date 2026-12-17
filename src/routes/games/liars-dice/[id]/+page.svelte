@@ -19,11 +19,13 @@
 
 	const id = $derived(data.id);
 	const live = $derived(data.finished === null);
+	const watchUrl = $derived(data.watchUrl);
+	const loginLink = $derived(`?redirectTo=${encodeURIComponent(resolve('/games/liars-dice/[id]', { id }))}`);
 	const room = $derived(connection?.room ?? null);
 	const finished = $derived(room?.status === 'finished');
 	const playing = $derived(room !== null && room.status !== 'lobby' && room.status !== 'finished');
-	const inPlay = $derived(room?.players.some((player) => player.id === room.you.id && player.diceCount > 0) ?? false);
-	const myTurn = $derived(room?.status === 'bidding' && room.turn === room.you.id);
+	const inPlay = $derived(room?.players.some((player) => player.id === room.you?.id && player.diceCount > 0) ?? false);
+	const myTurn = $derived(room?.status === 'bidding' && room.turn === room.you?.id);
 
 	const heading = $derived.by(() => {
 		if (data.finished || finished) return 'Game over';
@@ -32,7 +34,7 @@
 
 	$effect(() => {
 		if (!live) return;
-		const current = new RoomConnection(id);
+		const current = new RoomConnection(id, watchUrl);
 		connection = current;
 		untrack(() => current.open());
 		return () => current.stop();
@@ -73,9 +75,19 @@
 		{#if connection.problem}<p class="error">{connection.problem}</p>{/if}
 	</div>
 
+	{#if !room.you && !finished}
+		<p class="watching">
+			<strong>You're watching.</strong>
+			Everyone's dice stay hidden until someone calls liar.
+			{#if room.status === 'lobby' && !data.user}
+				<a href="{resolve('/login')}{loginLink}">Log in</a> to join this room.
+			{/if}
+		</p>
+	{/if}
+
 	<div class="layout">
 		<div class="table-area">
-			{#if room.status === 'lobby'}
+			{#if room.status === 'lobby' && room.you}
 				<WaitingRoom {room} onstart={() => connection?.start()} />
 			{/if}
 
@@ -83,7 +95,7 @@
 				<LastRound {room} result={room.lastRound} />
 			{/if}
 
-			{#if playing && inPlay}
+			{#if playing}
 				<section class="felt" aria-labelledby="table-heading">
 					<h2 id="table-heading">The table</h2>
 					{#if room.bid}
@@ -96,26 +108,28 @@
 						<p class="current">No bid yet.</p>
 					{/if}
 
-					<h3>Your dice</h3>
-					{#if room.you.dice.length > 0}
-						<ul class="hand">
-							{#each room.you.dice as die, i (i)}
-								<li><Die face={die} /></li>
-							{/each}
-						</ul>
-					{:else}
-						<p>You'll roll new dice when the next round starts.</p>
-					{/if}
+					{#if room.you && inPlay}
+						<h3>Your dice</h3>
+						{#if room.you.dice.length > 0}
+							<ul class="hand">
+								{#each room.you.dice as die, i (i)}
+									<li><Die face={die} /></li>
+								{/each}
+							</ul>
+						{:else}
+							<p>You'll roll new dice when the next round starts.</p>
+						{/if}
 
-					<BidForm
-						{room}
-						active={myTurn && connection.online}
-						onbid={(bid) => connection?.bid(bid)}
-						onchallenge={() => connection?.challenge()}
-					/>
+						<BidForm
+							{room}
+							active={myTurn && connection.online}
+							onbid={(bid) => connection?.bid(bid)}
+							onchallenge={() => connection?.challenge()}
+						/>
+					{:else if room.you}
+						<p>You're out of dice, but you can stay and watch.</p>
+					{/if}
 				</section>
-			{:else if playing}
-				<p class="felt">You're out of dice, but you can stay and watch.</p>
 			{/if}
 
 			{#if room.status !== 'reveal' && room.lastRound}
@@ -128,6 +142,8 @@
 			<p class="leave">
 				{#if finished}
 					<a class="button" href={resolve('/games/liars-dice')}>Back to Liar's Dice</a>
+				{:else if !room.you}
+					<a class="button button--secondary" href={resolve('/games/liars-dice')}>Stop watching</a>
 				{:else}
 					<button class="button button--secondary" type="button" onclick={leave}>
 						{room.status === 'lobby' ? 'Leave room' : 'Leave game'}
@@ -179,6 +195,14 @@
 		border-radius: var(--radius);
 		background-color: var(--color-surface);
 		color: var(--color-danger);
+	}
+
+	.watching {
+		margin: 0 0 var(--space-3);
+		padding: var(--space-2) var(--space-3);
+		border: 1px dashed var(--color-text-muted);
+		border-radius: var(--radius);
+		background-color: var(--color-surface);
 	}
 
 	.layout,

@@ -18,6 +18,7 @@ export class RoomConnection {
 	ended = $state<string | null>(null);
 
 	readonly #roomId: string;
+	readonly #watchUrl: string | null;
 	#socket: WebSocket | null = null;
 	#stopped = false;
 	#attempts = 0;
@@ -25,13 +26,14 @@ export class RoomConnection {
 	#retryTimer: ReturnType<typeof setTimeout> | undefined;
 	#pingTimer: ReturnType<typeof setInterval> | undefined;
 
-	constructor(roomId: string) {
+	constructor(roomId: string, watchUrl: string | null) {
 		this.#roomId = roomId;
+		this.#watchUrl = watchUrl;
 	}
 
 	open() {
 		this.#pingTimer = setInterval(() => this.#ping(), PING_MS);
-		void this.#connect();
+		this.#connect();
 	}
 
 	stop() {
@@ -58,7 +60,20 @@ export class RoomConnection {
 		this.stop();
 	}
 
-	async #connect() {
+	#connect() {
+		if (this.#watchUrl) this.#openSocket(this.#watchUrl, { type: 'watch', payload: { roomId: this.#roomId } });
+		else void this.#connectAsPlayer();
+	}
+
+	#openSocket(url: string, firstMessage: ClientMessage) {
+		const socket = new WebSocket(url);
+		this.#socket = socket;
+		socket.onopen = () => this.#send(firstMessage);
+		socket.onmessage = (event) => this.#receive(JSON.parse(event.data) as ServerMessage);
+		socket.onclose = (event) => this.#closed(event.code);
+	}
+
+	async #connectAsPlayer() {
 		try {
 			const response = await fetch('/ticket', { method: 'POST' });
 			if (this.#stopped) return;
@@ -68,11 +83,7 @@ export class RoomConnection {
 			const { ticket, url }: SocketTicket = await response.json();
 			if (this.#stopped) return;
 
-			const socket = new WebSocket(url);
-			this.#socket = socket;
-			socket.onopen = () => this.#send({ type: 'authenticate', payload: { ticket } });
-			socket.onmessage = (event) => this.#receive(JSON.parse(event.data) as ServerMessage);
-			socket.onclose = (event) => this.#closed(event.code);
+			this.#openSocket(url, { type: 'authenticate', payload: { ticket } });
 		} catch {
 			this.#retry();
 		}
@@ -128,7 +139,7 @@ export class RoomConnection {
 		const delay = Math.min(500 * 2 ** this.#attempts, MAX_RETRY_MS);
 		this.#attempts++;
 		clearTimeout(this.#retryTimer);
-		this.#retryTimer = setTimeout(() => void this.#connect(), delay);
+		this.#retryTimer = setTimeout(() => this.#connect(), delay);
 	}
 
 	#end(message: string) {

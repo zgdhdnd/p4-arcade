@@ -13,7 +13,7 @@
 			<li class="player" class:turn={playing && room.turn === player.id} class:away={!player.connected}>
 				<span class="name">
 					{player.username}
-					{#if player.id === room.you.id}<span class="note">(you)</span>{/if}
+					{#if player.id === room.you?.id}<span class="note">(you)</span>{/if}
 				</span>
 				{#if playing}
 					<span class="dice">

@@ -3,6 +3,8 @@ import { API_URL } from '$app/env/private';
 
 const TIMEOUT_MS = 8_000;
 
+export const SOCKET_URL = `${API_URL.replace(/^http/, 'ws')}/ws`;
+
 interface ApiOptions {
 	method?: 'GET' | 'POST';
 	body?: unknown;

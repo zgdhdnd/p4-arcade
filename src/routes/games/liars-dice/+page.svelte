@@ -45,7 +45,7 @@
 {:else}
 	<p class="choice">
 		<a href="{resolve('/login')}{loginLink}">Log in</a> or <a href="{resolve('/register')}{loginLink}">create an account</a> to
-		play.
+		play. You can watch live games without an account.
 	</p>
 {/if}
 
@@ -68,6 +68,24 @@
 		</ul>
 	</section>
 {/if}
+
+<section aria-labelledby="live-heading">
+	<h2 id="live-heading">Live games</h2>
+	{#if data.live.length === 0}
+		<p class="empty">No other games are being played right now.</p>
+	{:else}
+		<ul class="games">
+			{#each data.live as room (room.id)}
+				<li>
+					<span>Room {room.id}: {room.players.join(', ')}</span>
+					<a class="button button--secondary" href={resolve('/games/liars-dice/[id]', { id: room.id })}>
+						Watch<span class="visually-hidden">&nbsp;room {room.id}</span>
+					</a>
+				</li>
+			{/each}
+		</ul>
+	{/if}
+</section>
 
 <section aria-labelledby="rules-heading">
 	<h2 id="rules-heading">How to play</h2>

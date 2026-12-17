@@ -1,5 +1,5 @@
 import { i as json, t as error } from "../../../../../../chunks/exports.js";
-import { n as api } from "../../../../../../chunks/api.js";
+import { r as api } from "../../../../../../chunks/api.js";
 // src/routes/games/battleship/[id]/version/+server.ts
 var GET = async ({ locals, params }) => {
 	const { ok, status, data } = await api(`/api/games/${encodeURIComponent(params.id)}`, { token: locals.token });

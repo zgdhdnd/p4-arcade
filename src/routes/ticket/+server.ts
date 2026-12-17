@@ -1,7 +1,6 @@
 import { error, json } from '@sveltejs/kit';
-import { API_URL } from '$app/env/private';
 import type { SocketTicket } from '#lib/liars-dice/connection.svelte.js';
-import { api } from '#lib/server/api.js';
+import { api, SOCKET_URL } from '#lib/server/api.js';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ locals }) => {
@@ -11,6 +10,6 @@ export const POST: RequestHandler = async ({ locals }) => {
 	});
 	if (!ok) error(status, data.error ?? 'Could not get a ticket.');
 
-	const body: SocketTicket = { ticket: data.ticket, url: `${API_URL.replace(/^http/, 'ws')}/ws` };
+	const body: SocketTicket = { ticket: data.ticket, url: SOCKET_URL };
 	return json(body);
 };

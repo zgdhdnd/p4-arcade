@@ -10,7 +10,7 @@ return {
 	app_path: "_app",
 	assets: new Set(["images/2048-preview.svg","images/arcade-cabinet.avif","images/battleship-preview.svg","images/crossword-preview.png","images/favicon.svg","images/images.jpg","images/liars-dice-preview.svg","robots.txt"]),
 	mime_types: {".svg":"image/svg+xml",".avif":"image/avif",".png":"image/png",".jpg":"image/jpeg",".txt":"text/plain"},
-	client: {start:"_app/immutable/entry/start.Df4uBj1E.js",app:"_app/immutable/entry/app.CDp5gE4G.js",imports:["_app/immutable/entry/start.Df4uBj1E.js","_app/immutable/entry/payload.DSmR2FwN.js","_app/immutable/chunks/CRzLMJPS.js","_app/immutable/chunks/KjezBhbS.js","_app/immutable/chunks/BeiLH7tz.js","_app/immutable/chunks/BKops0VI.js","_app/immutable/chunks/Dl--Q2n6.js","_app/immutable/chunks/BadbfJwA.js","_app/immutable/entry/app.CDp5gE4G.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
+	client: {start:"_app/immutable/entry/start.Df4uBj1E.js",app:"_app/immutable/entry/app.CyCYHvM-.js",imports:["_app/immutable/entry/start.Df4uBj1E.js","_app/immutable/entry/payload.DSmR2FwN.js","_app/immutable/chunks/CRzLMJPS.js","_app/immutable/chunks/KjezBhbS.js","_app/immutable/chunks/BeiLH7tz.js","_app/immutable/chunks/BKops0VI.js","_app/immutable/chunks/Dl--Q2n6.js","_app/immutable/chunks/BadbfJwA.js","_app/immutable/entry/app.CyCYHvM-.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
 	
 	nodes: [
 		__memo(() => import('./nodes/0.js')),

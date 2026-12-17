@@ -7,7 +7,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const { ok, status, data } = await api<RoomLists>('/api/liars-dice', { token: locals.token });
 	if (!ok) error(status, data.error ?? 'Could not load the games.');
 
-	return { mine: data.mine, finished: data.finished };
+	return { mine: data.mine, live: data.live, finished: data.finished };
 };
 
 const requireLogin = (locals: App.Locals) => {

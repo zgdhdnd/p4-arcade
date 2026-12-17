@@ -1,5 +1,5 @@
 import { a as redirect, n as fail, t as error } from "../../../../chunks/exports.js";
-import { n as api } from "../../../../chunks/api.js";
+import { r as api } from "../../../../chunks/api.js";
 // src/routes/games/battleship/+page.server.ts
 var load = async ({ locals }) => {
 	const { ok, status, data } = await api("/api/games", { token: locals.token });

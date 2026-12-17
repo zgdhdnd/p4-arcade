@@ -6,7 +6,6 @@
 		401: 'Log in to see this',
 		403: "This isn't your game",
 		404: 'Page not found',
-		409: "You can't join this game",
 		503: 'The game server is asleep'
 	};
 	const title = $derived(titles[page.status] ?? 'Something went wrong');

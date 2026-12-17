@@ -1,5 +1,5 @@
 import { a as redirect, n as fail } from "../../../chunks/exports.js";
-import { a as saveSession, i as safeRedirect, n as api } from "../../../chunks/api.js";
+import { a as safeRedirect, o as saveSession, r as api } from "../../../chunks/api.js";
 // src/routes/login/+page.server.ts
 var load = ({ locals, url }) => {
 	if (locals.user) redirect(303, safeRedirect(url.searchParams.get("redirectTo")));

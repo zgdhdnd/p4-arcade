@@ -1,4 +1,4 @@
-import { n as api, r as clearSession } from "../chunks/api.js";
+import { i as clearSession, r as api } from "../chunks/api.js";
 // src/hooks.server.ts
 var SESSION_CHECK_MS = 3e3;
 var handle = async ({ event, resolve }) => {

@@ -1,5 +1,5 @@
 import { a as redirect } from "../../../chunks/exports.js";
-import { n as api, r as clearSession } from "../../../chunks/api.js";
+import { i as clearSession, r as api } from "../../../chunks/api.js";
 // src/routes/logout/+page.server.ts
 var load = () => {
 	redirect(303, "/");

@@ -28,7 +28,7 @@
 	</div>
 	<p class="note" role="status">{copied ? 'Link copied.' : ''}</p>
 	<p class="note">
-		The game needs {LIARS_DICE.minPlayers} to {LIARS_DICE.maxPlayers} connected players. Once it starts, nobody else can join.
+		The game needs {LIARS_DICE.minPlayers} to {LIARS_DICE.maxPlayers} connected players. Once it starts, nobody else can join, but anyone can watch.
 	</p>
 </section>
 
